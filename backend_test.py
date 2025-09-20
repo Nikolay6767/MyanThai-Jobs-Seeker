@@ -23,8 +23,9 @@ print(f"Testing backend at: {API_BASE}")
 class BackendTester:
     def __init__(self):
         self.session = requests.Session()
-        self.job_seeker_token = None
-        self.employer_token = None
+        # Use the test tokens created by setup_test_data.py
+        self.job_seeker_token = "test-job-seeker-token-123"
+        self.employer_token = "test-employer-token-456"
         self.test_job_id = None
         self.test_application_id = None
         
