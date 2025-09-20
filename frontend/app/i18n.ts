@@ -181,7 +181,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: Localization.locale.split('-')[0], // Use device locale as default
+    lng: 'en', // Default to English to avoid locale issues
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false
