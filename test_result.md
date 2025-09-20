@@ -262,7 +262,7 @@ agent_communication:
   - agent: "testing"
     message: "Backend testing completed successfully. All 12 test scenarios passed. MongoDB connection fixed. Authentication system working properly. Ready for frontend testing."
 
-user_problem_statement: "Test the MyanThai Jobs Seeker backend API endpoints including basic connectivity, authentication flow, job CRUD operations, application system, resume features, and user profile functionality."
+user_problem_statement: "Test the MyanThai Jobs Seeker backend API endpoints with focus on Job Seeker Core Features: Job Search & Filtering, Job Details, Job Application, Applications Tracking, Resume Analysis, and User Profile APIs."
 
 backend:
   - task: "Root endpoint connectivity"
