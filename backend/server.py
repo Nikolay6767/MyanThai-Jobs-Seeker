@@ -134,6 +134,12 @@ class ResumeAnalysis(BaseModel):
     suggestions: List[str]
     score: int  # 1-100
 
+# Root endpoint
+@api_router.get("/")
+async def root():
+    """Root endpoint for basic connectivity test"""
+    return {"message": "MyanThai Jobs Seeker API", "status": "running", "version": "1.0"}
+
 # Auth Routes
 @api_router.post("/auth/user-type")
 async def set_user_type(
