@@ -175,7 +175,7 @@ export default function ApplicationsScreen() {
       <View style={styles.cardBody}>
         <View style={styles.jobMeta}>
           <View style={styles.jobTypeTag}>
-            <Text style={styles.jobTypeText}>{application.job.job_type.replace('_', ' ')}</Text>
+            <Text style={styles.jobTypeText}>{(application.job.job_type || 'N/A').replace('_', ' ')}</Text>
           </View>
           {formatSalary(application.job.salary_min, application.job.salary_max) && (
             <Text style={styles.salary}>
