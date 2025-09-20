@@ -207,7 +207,7 @@ export default function JobsScreen() {
           <Text style={styles.company}>{job.company || "Unknown Company"}</Text>
           <View style={styles.locationRow}>
             <Ionicons name="location" size={14} color="#666" />
-            <Text style={styles.location}>(job.location || "N/A")</Text>
+            <Text style={styles.location}>{job.location || "N/A"}</Text>
           </View>
         </View>
       </View>
