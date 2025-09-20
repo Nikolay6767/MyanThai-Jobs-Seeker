@@ -219,7 +219,7 @@ export default function JobsScreen() {
       <View style={styles.jobFooter}>
         <View style={styles.jobTags}>
           <View style={[styles.tag, styles.jobTypeTag]}>
-            <Text style={styles.tagText}>{job.job_type.replace('_', ' ')}</Text>
+            <Text style={styles.tagText}>{(job.job_type || "N/A").replace('_', ' ')}</Text>
           </View>
           <View style={[styles.tag, styles.industryTag]}>
             <Text style={styles.tagText}>{job.industry}</Text>
