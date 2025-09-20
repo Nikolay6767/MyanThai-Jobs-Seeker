@@ -1,0 +1,191 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import * as Localization from 'expo-localization';
+
+// Translation resources
+const resources = {
+  en: {
+    translation: {
+      appName: 'MyanThai Jobs Seeker',
+      appTagline: 'Find your dream job in Thailand and Myanmar',
+      language: 'Language',
+      loading: 'Loading...',
+      getStarted: 'Get Started with Google',
+      feature1: 'Search thousands of jobs',
+      feature2: 'AI-powered resume builder',
+      feature3: 'Connect with employers',
+      footerText: 'Connecting job seekers with opportunities across Thailand and Myanmar',
+      error: 'Error',
+      authError: 'Authentication failed. Please try again.',
+      // User type selection
+      selectUserType: 'Select Your Role',
+      jobSeeker: 'Job Seeker',
+      employer: 'Employer',
+      jobSeekerDesc: 'Looking for job opportunities',
+      employerDesc: 'Hiring talented professionals',
+      continue: 'Continue',
+      // Dashboard
+      welcome: 'Welcome',
+      dashboard: 'Dashboard',
+      jobs: 'Jobs',
+      applications: 'Applications',
+      profile: 'Profile',
+      search: 'Search',
+      // Job search
+      searchJobs: 'Search Jobs',
+      location: 'Location',
+      jobType: 'Job Type',
+      industry: 'Industry',
+      fullTime: 'Full Time',
+      partTime: 'Part Time',
+      freelance: 'Freelance',
+      thailand: 'Thailand',
+      myanmar: 'Myanmar',
+      // Applications
+      pending: 'Pending',
+      viewed: 'Viewed',
+      shortlisted: 'Shortlisted',
+      interview: 'Interview',
+      rejected: 'Rejected',
+      hired: 'Hired',
+      // Resume
+      resume: 'Resume',
+      uploadResume: 'Upload Resume',
+      analyzeResume: 'Analyze Resume',
+      buildResume: 'Build Resume',
+      // Common
+      save: 'Save',
+      cancel: 'Cancel',
+      apply: 'Apply',
+      view: 'View',
+      edit: 'Edit',
+      delete: 'Delete',
+      logout: 'Logout',
+      back: 'Back',
+      next: 'Next'
+    }
+  },
+  my: {
+    translation: {
+      appName: 'မြန်မာထိုင်း အလုပ်ရှာသူ',
+      appTagline: 'ထိုင်းနှင့်မြန်မာနိုင်ငံတွင် သင်၏အိပ်မက်မော်ဝင်အလုပ်ကိုရှာပါ',
+      language: 'ဘာသာစကား',
+      loading: 'တင်နေသည်...',
+      getStarted: 'Google ဖြင့်စတင်ပါ',
+      feature1: 'ထောင်ပေါင်းများစွာသော အလုပ်များကိုရှာပါ',
+      feature2: 'AI ဖြင့်အလုပ်ရှာစာရေးသားခြင်း',
+      feature3: 'အလုပ်ရှင်များနှင့်ဆက်သွယ်ပါ',
+      footerText: 'ထိုင်းနှင့်မြန်မာနိုင်ငံရှိ အလုပ်ရှာသူများနှင့် အခွင့်အလမ်းများကို ဆက်သွယ်ပေးခြင်း',
+      error: 'အမှား',
+      authError: 'အထောက်အထားစိစစ်ခြင်းမအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ။',
+      selectUserType: 'သင်၏အခန်းကဏ္ဍကိုရွေးချယ်ပါ',
+      jobSeeker: 'အလုပ်ရှာသူ',
+      employer: 'အလုပ်ရှင်',
+      jobSeekerDesc: 'အလုပ်အခွင့်အလမ်းများရှာနေသည်',
+      employerDesc: 'အရည်အချင်းရှိပညာရှင်များကိုငှားရမ်းခြင်း',
+      continue: 'ဆက်လက်',
+      welcome: 'ကြိုဆိုပါသည်',
+      dashboard: 'ဒက်ရှ်ဘုတ်',
+      jobs: 'အလုပ်များ',
+      applications: 'လျှောက်လွှာများ',
+      profile: 'ပရိုဖိုင်',
+      search: 'ရှာဖွေ',
+      searchJobs: 'အလုပ်များရှာပါ',
+      location: 'တည်နေရာ',
+      jobType: 'အလုပ်အမျိုးအစား',
+      industry: 'စက်မှုလုပ်ငန်း',
+      fullTime: 'အချိန်ပြည့်',
+      partTime: 'အချိန်ပိုင်း',
+      freelance: 'အလုပ်လွတ်',
+      thailand: 'ထိုင်း',
+      myanmar: 'မြန်မာ',
+      pending: 'စောင့်ဆိုင်းနေသည်',
+      viewed: 'ကြည့်ရှုပြီး',
+      shortlisted: 'ရွေးချယ်ပြီး',
+      interview: 'အင်တာဗျူး',
+      rejected: 'ငြင်းပယ်ပြီး',
+      hired: 'ငှားရမ်းပြီး',
+      resume: 'အလုပ်ရှာစာ',
+      uploadResume: 'အလုပ်ရှာစာတင်ပါ',
+      analyzeResume: 'အလုပ်ရှာစာကိုခွဲခြမ်းစိတ်ဖြာပါ',
+      buildResume: 'အလုပ်ရှာစာတည်ဆောက်ပါ',
+      save: 'သိမ်းမည်',
+      cancel: 'ပယ်ဖျက်မည်',
+      apply: 'လျှောက်ထားမည်',
+      view: 'ကြည့်မည်',
+      edit: 'တည်းဖြတ်မည်',
+      delete: 'ဖျက်မည်',
+      logout: 'ထွက်မည်',
+      back: 'နောက်သို့',
+      next: 'နောက်သို့'
+    }
+  },
+  th: {
+    translation: {
+      appName: 'MyanThai Jobs Seeker',
+      appTagline: 'ค้นหางานในฝันของคุณในประเทศไทยและเมียนมาร์',
+      language: 'ภาษา',
+      loading: 'กำลังโหลด...',
+      getStarted: 'เริ่มต้นด้วย Google',
+      feature1: 'ค้นหางานนับพันตำแหน่ง',
+      feature2: 'เครื่องมือสร้างเรซูเม่ด้วย AI',
+      feature3: 'เชื่อมต่อกับนายจ้าง',
+      footerText: 'เชื่อมโยงผู้หางานกับโอกาสทั่วประเทศไทยและเมียนมาร์',
+      error: 'ข้อผิดพลาด',
+      authError: 'การยืนยันตัวตนล้มเหลว กรุณาลองใหม่อีกครั้ง',
+      selectUserType: 'เลือกบทบาทของคุณ',
+      jobSeeker: 'ผู้หางาน',
+      employer: 'นายจ้าง',
+      jobSeekerDesc: 'กำลังมองหาโอกาสในการทำงาน',
+      employerDesc: 'จ้างผู้เชี่ยวชาญที่มีความสามารถ',
+      continue: 'ดำเนินการต่อ',
+      welcome: 'ยินดีต้อนรับ',
+      dashboard: 'แดชบอร์ด',
+      jobs: 'งาน',
+      applications: 'ใบสมัคร',
+      profile: 'โปรไฟล์',
+      search: 'ค้นหา',
+      searchJobs: 'ค้นหางาน',
+      location: 'สถานที่',
+      jobType: 'ประเภทงาน',
+      industry: 'อุตสาหกรรม',
+      fullTime: 'เต็มเวลา',
+      partTime: 'นอกเวลา',
+      freelance: 'อิสระ',
+      thailand: 'ประเทศไทย',
+      myanmar: 'เมียนมาร์',
+      pending: 'รอดำเนินการ',
+      viewed: 'ดูแล้ว',
+      shortlisted: 'คัดเลือกแล้ว',
+      interview: 'สัมภาษณ์',
+      rejected: 'ปฏิเสธ',
+      hired: 'จ้างแล้ว',
+      resume: 'เรซูเม่',
+      uploadResume: 'อัปโหลดเรซูเม่',
+      analyzeResume: 'วิเคราะห์เรซูเม่',
+      buildResume: 'สร้างเรซูเม่',
+      save: 'บันทึก',
+      cancel: 'ยกเลิก',
+      apply: 'สมัคร',
+      view: 'ดู',
+      edit: 'แก้ไข',
+      delete: 'ลบ',
+      logout: 'ออกจากระบบ',
+      back: 'กลับ',
+      next: 'ถัดไป'
+    }
+  }
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: Localization.locale.split('-')[0], // Use device locale as default
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;
