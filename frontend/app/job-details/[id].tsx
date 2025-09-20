@@ -178,7 +178,7 @@ export default function JobDetailsScreen() {
     
     try {
       await Share.share({
-        message: `Check out this job: ${job.title} at ${job.company}`,
+        message: `Check out this job: ${job.title || "Untitled Job"} at ${job.company}`,
         title: job.title
       });
     } catch (error) {
@@ -244,7 +244,7 @@ export default function JobDetailsScreen() {
         <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
           {/* Job Header */}
           <View style={styles.jobHeader}>
-            <Text style={styles.jobTitle}>{job.title}</Text>
+            <Text style={styles.jobTitle}>{job.title || "Untitled Job"}</Text>
             <Text style={styles.company}>{job.company}</Text>
             
             <View style={styles.jobMeta}>
@@ -387,7 +387,7 @@ export default function JobDetailsScreen() {
 
               <ScrollView style={styles.modalBody}>
                 <Text style={styles.jobSummary}>
-                  Applying for: {job.title} at {job.company}
+                  Applying for: {job.title || "Untitled Job"} at {job.company}
                 </Text>
 
                 <View style={styles.inputSection}>
