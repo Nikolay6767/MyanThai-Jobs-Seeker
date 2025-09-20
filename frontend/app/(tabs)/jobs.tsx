@@ -204,7 +204,7 @@ export default function JobsScreen() {
       <View style={styles.jobHeader}>
         <Text style={styles.jobTitle} numberOfLines={2}>{job.title || "Untitled Job"}</Text>
         <View style={styles.jobMeta}>
-          <Text style={styles.company}>{job.company}</Text>
+          <Text style={styles.company}>{job.company || "Unknown Company"}</Text>
           <View style={styles.locationRow}>
             <Ionicons name="location" size={14} color="#666" />
             <Text style={styles.location}>(job.location || "N/A")</Text>
