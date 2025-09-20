@@ -213,7 +213,7 @@ export default function JobsScreen() {
       </View>
       
       <Text style={styles.description} numberOfLines={3}>
-        {job.description}
+        {job.description || "No description available"}
       </Text>
       
       <View style={styles.jobFooter}>
