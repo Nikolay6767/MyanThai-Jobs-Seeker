@@ -258,7 +258,7 @@ export default function JobDetailsScreen() {
               </View>
               <View style={styles.metaRow}>
                 <Ionicons name="business" size={16} color="#666" />
-                <Text style={styles.metaText}>{job.industry}</Text>
+                <Text style={styles.metaText}>{job.industry || "N/A"}</Text>
               </View>
             </View>
 
@@ -269,7 +269,7 @@ export default function JobDetailsScreen() {
                 <Text style={styles.tagText}>{(job.job_type || "N/A").replace('_', ' ')}</Text>
               </View>
               <View style={styles.tag}>
-                <Text style={styles.tagText}>{job.industry}</Text>
+                <Text style={styles.tagText}>{job.industry || "N/A"}</Text>
               </View>
             </View>
           </View>
