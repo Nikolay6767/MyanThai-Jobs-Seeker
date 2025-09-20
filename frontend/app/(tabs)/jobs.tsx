@@ -202,7 +202,7 @@ export default function JobsScreen() {
       activeOpacity={0.7}
     >
       <View style={styles.jobHeader}>
-        <Text style={styles.jobTitle} numberOfLines={2}>{job.title}</Text>
+        <Text style={styles.jobTitle} numberOfLines={2}>{job.title || "Untitled Job"}</Text>
         <View style={styles.jobMeta}>
           <Text style={styles.company}>{job.company}</Text>
           <View style={styles.locationRow}>
