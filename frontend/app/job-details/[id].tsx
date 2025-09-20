@@ -250,7 +250,7 @@ export default function JobDetailsScreen() {
             <View style={styles.jobMeta}>
               <View style={styles.metaRow}>
                 <Ionicons name="location" size={16} color="#666" />
-                <Text style={styles.metaText}>{job.location}</Text>
+                <Text style={styles.metaText}>{job.location || "N/A"}</Text>
               </View>
               <View style={styles.metaRow}>
                 <Ionicons name="time" size={16} color="#666" />
